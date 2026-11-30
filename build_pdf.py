@@ -12,7 +12,7 @@ from reportlab.platypus import (
 from reportlab.lib.utils import ImageReader
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUTPUT = os.path.join(ROOT, "ctf2026-writeups.pdf")
+OUTPUT = os.path.join(ROOT, "ctf2026-writeups-v2.pdf")
 
 CHALLENGES = [
     ("Easy", "easy-challenge"),
