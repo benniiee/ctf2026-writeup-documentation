@@ -43,14 +43,17 @@ def inline(text):
 def image_flowable(path, caption=None):
     try:
         iw, ih = ImageReader(path).getSize()
-        max_w, max_h = 6.55 * inch, 8.1 * inch
+        # Screenshots are supporting evidence, not full-page posters.  Keeping
+        # them below the text area prevents a large image from being split or
+        # pushed onto a mostly empty page by Platypus.
+        max_w, max_h = 6.15 * inch, 4.65 * inch
         scale = min(max_w / iw, max_h / ih, 1.0)
         img = Image(path, width=iw * scale, height=ih * scale)
-        result = [img]
+        result = [Spacer(1, 3), img]
         if caption:
             result.append(Paragraph(inline(caption), styles["Caption"]))
         result.append(Spacer(1, 5))
-        return result
+        return [KeepTogether(result)]
     except Exception:
         return []
 
@@ -126,8 +129,12 @@ for level, folder in CHALLENGES:
             if os.path.isfile(md): writeups.append(md)
     story.append(Paragraph(level + " Challenges", styles["Challenge"]))
     for idx, md in enumerate(writeups):
-        if idx or level != "Easy": story.append(PageBreak())
+        # Let each writeup flow naturally.  The old forced page break before
+        # every challenge created excessive whitespace when the preceding
+        # screenshot ended near the bottom of a page.
         story.extend(parse_markdown(md))
+        if idx < len(writeups) - 1:
+            story.append(Spacer(1, 10))
 
 doc = SimpleDocTemplate(OUTPUT, pagesize=A4, rightMargin=0.65*inch, leftMargin=0.65*inch, topMargin=0.65*inch, bottomMargin=0.7*inch, title="CTF 2026 Pre-DevFest CTF Challenge Writeups", author="0xFFFFFF")
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
