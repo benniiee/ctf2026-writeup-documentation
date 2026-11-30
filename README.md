@@ -1,5 +1,6 @@
 # CTF 2026 Pre-DevFest CTF Challenge Writeups
 
+Alias: 0xFFFFFF
 This repository contains my writeup documentation for the **CTF 2026 Pre-DevFest CTF Challenge**.
 
 The writeups document the process I followed for each challenge, including what I noticed first, the assumptions I made, the actions I tried, what went wrong, the clues that helped me continue, and how I reached the final flag. Screenshots are included alongside the relevant writeups to make the process easier to follow on GitHub.
